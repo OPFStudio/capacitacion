@@ -14,6 +14,12 @@ export default {
     },
     extend: {
       colors: {
+        opf: {
+          navy: "#08254A",
+          blue: "#0875E1",
+          teal: "#00C9AD",
+          surface: "#F5F8FC",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
