@@ -32,6 +32,7 @@
 }
 
 * { box-sizing: border-box; }
+.app-loading { min-height: 100vh; background: linear-gradient(180deg,#fff,#f4f8fc); }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #fff; color: var(--ink); font-family: "DM Sans", sans-serif; -webkit-font-smoothing: antialiased; }
 button, input, select { font: inherit; }
