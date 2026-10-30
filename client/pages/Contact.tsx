@@ -1,0 +1,18 @@
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { ArrowRight, BookOpen, BriefcaseBusiness, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+
+const contactSchema = z.object({ name: z.string().trim().min(2, "Escribe tu nombre."), email: z.string().trim().email("Ingresa un correo válido."), topic: z.string().min(1, "Selecciona un tema."), message: z.string().trim().min(10, "Cuéntanos un poco más.") });
+type ContactValues = z.infer<typeof contactSchema>;
+
+export default function Contact() {
+  const [status, setStatus] = useState("");
+  const { register, handleSubmit, formState: { errors } } = useForm<ContactValues>({ resolver: zodResolver(contactSchema) });
+  return <>
+    <section className="contact-hero"><div className="page-width"><span className="hero-kicker"><span className="kicker-line" /> CONTACTO</span><h1>Hablemos sobre formación energética</h1><p>Cuéntanos qué tema o necesidad de aprendizaje te interesa. La recepción de mensajes aún no está habilitada.</p></div></section>
+    <section className="page-width contact-layout"><div className="contact-copy"><span className="section-kicker">¿EN QUÉ PODEMOS AYUDARTE?</span><h2>Conversemos sobre tus objetivos de aprendizaje</h2><p>Explora la oferta de cursos o conoce las opciones de capacitación para equipos.</p><Link to="/cursos" className="contact-option"><span><BookOpen /></span><div><strong>Formación individual</strong><small>Explora los cursos especializados de OPF Studio.</small></div><ArrowRight size={16} /></Link><Link to="/para-empresas" className="contact-option"><span><BriefcaseBusiness /></span><div><strong>Capacitación para equipos</strong><small>Conoce nuestros programas para organizaciones.</small></div><ArrowRight size={16} /></Link><div className="contact-note"><MessageCircle size={17} /> No hay datos de contacto publicados. Utiliza este formulario cuando el canal se encuentre habilitado.</div></div><form className="contact-form" onSubmit={handleSubmit(() => setStatus("La recepción de mensajes aún no está habilitada. No se enviaron tus datos."))} noValidate><h2>Envíanos una consulta</h2><label className="form-field"><span>Nombre</span><input placeholder="Tu nombre" {...register("name")} aria-invalid={Boolean(errors.name)} />{errors.name && <small className="field-error">{errors.name.message}</small>}</label><label className="form-field"><span>Correo electrónico</span><input type="email" placeholder="nombre@correo.com" {...register("email")} aria-invalid={Boolean(errors.email)} />{errors.email && <small className="field-error">{errors.email.message}</small>}</label><label className="form-field"><span>Tema de interés</span><select defaultValue="" {...register("topic")} aria-invalid={Boolean(errors.topic)}><option value="" disabled>Selecciona una opción</option><option>Cursos</option><option>Rutas de aprendizaje</option><option>Capacitación empresarial</option><option>Recursos</option><option>Otro</option></select>{errors.topic && <small className="field-error">{errors.topic.message}</small>}</label><label className="form-field"><span>Mensaje</span><textarea rows={5} placeholder="¿Cómo podemos orientarte?" {...register("message")} aria-invalid={Boolean(errors.message)} />{errors.message && <small className="field-error">{errors.message.message}</small>}</label><button className="button button-primary" type="submit">Revisar consulta <ArrowRight size={16} /></button>{status && <p className="form-status" role="status">{status}</p>}<p className="form-disclaimer">Este formulario aún no transmite ni almacena información.</p></form></section>
+  </>;
+}
